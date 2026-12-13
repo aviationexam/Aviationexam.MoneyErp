@@ -30,3 +30,10 @@ jobs:
         uses: aviationexam/Aviationexam.DependencyUpdater@0.8.1
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
+          # The SDK sets the implicit Microsoft.NET.ILLink.Tasks version in packages.lock.json.
+          # Install the same SDKs as CI, so the lock files match the CI restore.
+          dotnet-version: |
+            8.0.x
+            9.0.x
+            10.0.x
+            11.0.x
